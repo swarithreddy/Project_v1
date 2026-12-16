@@ -1,0 +1,77 @@
+{
+  "versions": {
+    "dataset_version": "phishmmf-v1.0",
+    "feature_schema_version": "1.0.0",
+    "extractor_version": "0.0.0-not-implemented",
+    "model_version": "1.0.0-baseline",
+    "calibrator_version": "1.0.0"
+  },
+  "selected_calibrator": "isotonic",
+  "calibration_comparison": {
+    "uncalibrated": {
+      "brier": 0.02069,
+      "log_loss": 0.10043,
+      "ece": 0.01487
+    },
+    "platt": {
+      "brier": 0.0215,
+      "log_loss": 0.09415,
+      "ece": 0.01641
+    },
+    "isotonic": {
+      "brier": 0.02127,
+      "log_loss": 0.0997,
+      "ece": 0.00695
+    }
+  },
+  "thresholds": {
+    "optimal_f1_threshold": 0.335,
+    "risk_bands": {
+      "low_risk_max": 0.25,
+      "high_risk_min": 0.78
+    },
+    "val_metrics_at_optimal": {
+      "f1": 0.9778,
+      "precision": 0.9891,
+      "recall": 0.9667,
+      "fpr": 0.0111
+    }
+  },
+  "modality_ablation": {
+    "all_available": {
+      "pr_auc": 0.9898,
+      "roc_auc": 0.9904,
+      "recall": 0.9679,
+      "fpr": 0.0098,
+      "f1": 0.979
+    },
+    "no_screenshot (text+url+html)": {
+      "pr_auc": 0.9898,
+      "roc_auc": 0.9903,
+      "recall": 0.9679,
+      "fpr": 0.0221,
+      "f1": 0.9731
+    },
+    "text_and_url_only": {
+      "pr_auc": 0.9884,
+      "roc_auc": 0.9885,
+      "recall": 0.9691,
+      "fpr": 0.0295,
+      "f1": 0.9702
+    },
+    "text_only": {
+      "pr_auc": 0.9504,
+      "roc_auc": 0.9614,
+      "recall": 0.8478,
+      "fpr": 0.0491,
+      "f1": 0.8946
+    },
+    "url_only": {
+      "pr_auc": 0.8622,
+      "roc_auc": 0.8951,
+      "recall": 0.9596,
+      "fpr": 0.328,
+      "f1": 0.8428
+    }
+  }
+}

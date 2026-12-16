@@ -5,7 +5,7 @@ VERSIONS = {
     "feature_schema_version": "1.0.0",
     "extractor_version": "0.0.0-not-implemented",
     "model_version": "1.0.0-baseline",
-    "calibrator_version": "0.0.0-uncalibrated",
+    "calibrator_version": "1.0.0",
 }
 
 
