@@ -1,0 +1,78 @@
+{
+  "versions": {
+    "dataset_version": "phishmmf-v1.0",
+    "feature_schema_version": "1.0.0",
+    "extractor_version": "1.0.0-deterministic",
+    "model_version": "1.0.0-baseline",
+    "calibrator_version": "1.0.0"
+  },
+  "architecture": "TabularPhishMLP(90 -> 128 -> 64 -> 1, LayerNorm, SiLU, Dropout=0.25, QuantileTransformer)",
+  "protocol_a": {
+    "best_epoch": 17,
+    "best_val_loss": 0.10566,
+    "validation": {
+      "accuracy": 0.9716,
+      "precision": 0.9889,
+      "recall": 0.9548,
+      "f1": 0.9716,
+      "roc_auc": 0.9871,
+      "pr_auc": 0.9886,
+      "fpr": 0.0111,
+      "confusion_matrix": {
+        "tn": 805,
+        "fp": 9,
+        "fn": 38,
+        "tp": 803
+      }
+    },
+    "test": {
+      "accuracy": 0.9758,
+      "precision": 0.9951,
+      "recall": 0.9572,
+      "f1": 0.9758,
+      "roc_auc": 0.9904,
+      "pr_auc": 0.9931,
+      "fpr": 0.0049,
+      "confusion_matrix": {
+        "tn": 810,
+        "fp": 4,
+        "fn": 36,
+        "tp": 806
+      }
+    }
+  },
+  "protocol_b": {
+    "best_epoch": 9,
+    "best_val_loss": 0.13087,
+    "validation": {
+      "accuracy": 0.9586,
+      "precision": 0.9838,
+      "recall": 0.9409,
+      "f1": 0.9619,
+      "roc_auc": 0.9887,
+      "pr_auc": 0.9898,
+      "fpr": 0.0193,
+      "confusion_matrix": {
+        "tn": 862,
+        "fp": 17,
+        "fn": 65,
+        "tp": 1035
+      }
+    },
+    "test": {
+      "accuracy": 0.7208,
+      "precision": 0.6032,
+      "recall": 0.9557,
+      "f1": 0.7396,
+      "roc_auc": 0.8178,
+      "pr_auc": 0.7531,
+      "fpr": 0.4458,
+      "confusion_matrix": {
+        "tn": 777,
+        "fp": 625,
+        "fn": 44,
+        "tp": 950
+      }
+    }
+  }
+}

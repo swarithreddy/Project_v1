@@ -8,3 +8,4 @@ ml/artifacts/calibrator/*.pkl
 .env
 data/processed/*.npz
 *.db
+ml/artifacts/model/*.pt
