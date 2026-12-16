@@ -56,7 +56,7 @@ class PhishingPredictor:
         return classification, risk_band
 
     @staticmethod
-    def _assess_confidence(mask: dict[str, int], prob: float, errors: dict[str, str]) -> dict[str, Any]:
+    def _assess_confidence(mask: dict[str, int], prob: float, errors: dict[str, str], risk_bands: dict[str, float]) -> dict[str, Any]:
         active_count = sum(mask.values())
         notes: list[str] = []
         if mask.get("text_features", 0) == 0 and mask.get("url_intelligence_features", 0) == 1:
@@ -71,7 +71,7 @@ class PhishingPredictor:
 
         if errors:
             notes.append(f"{len(errors)} extraction step(s) failed or were blocked.")
-        if 0.25 <= prob <= 0.78:
+        if risk_bands["low_risk_max"] <= prob < risk_bands["high_risk_min"]:
             notes.append("Probability falls in the review uncertainty band.")
 
         return {"confidence_tier": tier, "active_modalities": active_count, "notes": notes}
@@ -159,9 +159,10 @@ class PhishingPredictor:
             "raw_probability": round(raw_prob, 4),
             "threshold": self.threshold,
             "risk_bands_config": self.risk_bands,
-            "confidence": self._assess_confidence(align_meta["modality_mask"], cal_prob, extraction_errors),
+            "confidence": self._assess_confidence(align_meta["modality_mask"], cal_prob, extraction_errors, self.risk_bands),
             "coverage": align_meta,
             "explanations": explanations,
             "target_url": target_url or None,
             "versions": get_version_metadata(),
         }
+

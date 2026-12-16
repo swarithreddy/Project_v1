@@ -17,30 +17,30 @@
     "unique_groups": 9378,
     "train": {
       "n": 7722,
-      "phish_rate": 0.5084
+      "phish_rate": 0.4916
     },
     "val": {
       "n": 1655,
-      "phish_rate": 0.5082
+      "phish_rate": 0.4918
     },
     "test": {
       "n": 1656,
-      "phish_rate": 0.5085
+      "phish_rate": 0.4915
     }
   },
   "protocol_b_domain": {
     "unique_groups": 5834,
     "train": {
       "n": 6658,
-      "phish_rate": 0.5279
+      "phish_rate": 0.4721
     },
     "val": {
       "n": 1979,
-      "phish_rate": 0.5558
+      "phish_rate": 0.4442
     },
     "test": {
       "n": 2396,
-      "phish_rate": 0.4149
+      "phish_rate": 0.5851
     }
   }
 }

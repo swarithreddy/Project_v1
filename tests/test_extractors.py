@@ -28,7 +28,7 @@ class TestDeterministicExtractors(unittest.TestCase):
 
         text_feats, urls = extract_text_features(subject=subject, body=body, sender=sender)
         self.assertEqual(len(urls), 1)
-        self.assertEqual(text_feats["content"]["language"], "English")
+        self.assertEqual(text_feats["content"]["language"], "en")
         self.assertTrue(text_feats["content"]["requests_otp_or_mfa"])
 
         url_feats, url_errs = extract_url_osint_features(urls[0], enable_network_osint=False)
@@ -62,3 +62,4 @@ class TestDeterministicExtractors(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+

@@ -2,93 +2,93 @@
   "top_global_features": [
     {
       "rank": 1,
-      "feature": "text_features.content.contains_phishing_call_to_action",
-      "mean_abs_shap": 1.84,
-      "label": "Contains phishing-style call to action"
+      "feature": "text_features.content.language",
+      "mean_abs_shap": 1.84359,
+      "label": "Language (increases phishing risk)"
     },
     {
       "rank": 2,
-      "feature": "text_features.content.language",
-      "mean_abs_shap": 1.69935,
-      "label": "Language (increases phishing risk)"
+      "feature": "text_features.content.contains_phishing_call_to_action",
+      "mean_abs_shap": 1.8145,
+      "label": "Contains phishing-style call to action"
     },
     {
       "rank": 3,
       "feature": "url_intelligence_features.reputation_and_risk.ssl_https",
-      "mean_abs_shap": 1.08195,
+      "mean_abs_shap": 1.06931,
       "label": "Missing or weak HTTPS configuration"
     },
     {
       "rank": 4,
-      "feature": "url_intelligence_features.reputation_and_risk.domain_age_days",
-      "mean_abs_shap": 0.50005,
-      "label": "Recently registered domain"
+      "feature": "url_intelligence_features.basic.path_length",
+      "mean_abs_shap": 0.46896,
+      "label": "Path length (increases phishing risk)"
     },
     {
       "rank": 5,
-      "feature": "url_intelligence_features.basic.path_length",
-      "mean_abs_shap": 0.47882,
-      "label": "Path length (increases phishing risk)"
+      "feature": "url_intelligence_features.reputation_and_risk.domain_age_days",
+      "mean_abs_shap": 0.43472,
+      "label": "Recently registered domain"
     },
     {
       "rank": 6,
       "feature": "url_intelligence_features.basic.domain_length",
-      "mean_abs_shap": 0.34538,
+      "mean_abs_shap": 0.3869,
       "label": "Unusually long domain name"
     },
     {
       "rank": 7,
-      "feature": "text_features.content.urgency_words_count",
-      "mean_abs_shap": 0.33077,
-      "label": "Urgency words count (increases phishing risk)"
+      "feature": "text_features.sender.email_address_anomalies",
+      "mean_abs_shap": 0.29778,
+      "label": "Anomalous sender email address"
     },
     {
       "rank": 8,
-      "feature": "text_features.content.word_count",
-      "mean_abs_shap": 0.2331,
-      "label": "Word count (increases phishing risk)"
+      "feature": "text_features.content.urgency_words_count",
+      "mean_abs_shap": 0.29205,
+      "label": "Urgency words count (increases phishing risk)"
     },
     {
       "rank": 9,
-      "feature": "text_features.sender.domain_similarity_to_known_brands",
-      "mean_abs_shap": 0.2061,
-      "label": "Sender domain mimics a known brand"
+      "feature": "text_features.content.word_count",
+      "mean_abs_shap": 0.2857,
+      "label": "Word count (increases phishing risk)"
     },
     {
       "rank": 10,
       "feature": "text_features.content.url_count",
-      "mean_abs_shap": 0.20358,
+      "mean_abs_shap": 0.23692,
       "label": "Url count (increases phishing risk)"
     },
     {
       "rank": 11,
       "feature": "text_features.sender.impersonation_type",
-      "mean_abs_shap": 0.19129,
+      "mean_abs_shap": 0.22484,
       "label": "Possible brand or authority impersonation"
     },
     {
       "rank": 12,
-      "feature": "text_features.content.text_similarity_to_legitimate_emails",
-      "mean_abs_shap": 0.19075,
-      "label": "Low similarity to legitimate emails"
+      "feature": "text_features.subject.urgency_level",
+      "mean_abs_shap": 0.19798,
+      "label": "Urgent or pressuring subject line"
     },
     {
       "rank": 13,
       "feature": "url_intelligence_features.basic.tld",
-      "mean_abs_shap": 0.16485,
+      "mean_abs_shap": 0.19761,
       "label": "Tld (increases phishing risk)"
     },
     {
       "rank": 14,
-      "feature": "text_features.subject.urgency_level",
-      "mean_abs_shap": 0.16306,
-      "label": "Urgent or pressuring subject line"
+      "feature": "text_features.content.text_complexity",
+      "mean_abs_shap": 0.19213,
+      "label": "Text complexity (increases phishing risk)"
     },
     {
       "rank": 15,
-      "feature": "text_features.sender.sender_reputation_score",
-      "mean_abs_shap": 0.15774,
-      "label": "Low sender reputation score"
+      "feature": "text_features.sender.domain_similarity_to_known_brands",
+      "mean_abs_shap": 0.16364,
+      "label": "Sender domain mimics a known brand"
     }
   ],
   "sample_local_explanation": [
@@ -96,36 +96,36 @@
       "feature": "text_features.content.contains_phishing_call_to_action",
       "explanation": "Contains phishing-style call to action",
       "impact": "increases_risk",
-      "shap_value": 2.2693,
-      "observed_value": 0.0
+      "shap_value": 1.5693,
+      "observed_value": 1.0
+    },
+    {
+      "feature": "text_features.content.word_count",
+      "explanation": "Word count (increases phishing risk)",
+      "impact": "increases_risk",
+      "shap_value": 1.4945,
+      "observed_value": 15.0
     },
     {
       "feature": "url_intelligence_features.reputation_and_risk.ssl_https",
       "explanation": "Missing or weak HTTPS configuration",
       "impact": "increases_risk",
-      "shap_value": 1.4986,
-      "observed_value": 0.0
+      "shap_value": 1.1362,
+      "observed_value": 1.0
     },
     {
       "feature": "text_features.content.language",
-      "explanation": "Language (increases phishing risk)",
-      "impact": "increases_risk",
-      "shap_value": 1.3731,
+      "explanation": "Language (reduces phishing risk)",
+      "impact": "reduces_risk",
+      "shap_value": -0.719,
       "observed_value": 2.0
     },
     {
-      "feature": "url_intelligence_features.basic.domain_length",
-      "explanation": "Unusually long domain name",
+      "feature": "text_features.sender.domain_similarity_to_known_brands",
+      "explanation": "Sender domain mimics a known brand",
       "impact": "increases_risk",
-      "shap_value": 1.3708,
-      "observed_value": 0.0
-    },
-    {
-      "feature": "text_features.content.text_sentiment",
-      "explanation": "Text sentiment (reduces phishing risk)",
-      "impact": "reduces_risk",
-      "shap_value": -0.4354,
-      "observed_value": 5.0
+      "shap_value": 0.5519,
+      "observed_value": 0.9
     }
   ]
 }

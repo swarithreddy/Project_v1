@@ -42,10 +42,15 @@ def main() -> None:
             records = [json.loads(ln) for ln in f.read().decode("utf-8").splitlines() if ln.strip()]
 
     X_228d = np.load(RAW_DIR / "email_phishing_features_228d.npy").astype(np.float32)
-    y = np.load(RAW_DIR / "email_phishing_labels.npy").astype(np.int32)
+    raw_y = np.load(RAW_DIR / "email_phishing_labels.npy").astype(np.int32)
+    # PhishMMF email_phishing_labels.npy encodes 0=phishing, 1=legitimate -> normalize to 1=phishing, 0=legitimate
+    y = (1 - raw_y).astype(np.int32)
 
     print("Aligning 11,836 records via FeatureAligner...")
     X_aligned = aligner.transform_batch(records)
+
+    cta_idx = aligner.output_columns.index("text_features.content.contains_phishing_call_to_action")
+    assert float(y[X_aligned[:, cta_idx] == 1].mean()) > 0.70, "Label polarity check failed: expected 1=phishing!"
 
     X_aligned, X_228d, y, kept_records, dedup_stats = deduplicate_aligned(X_aligned, X_228d, y, records)
     print("Deduplication summary:", dedup_stats)

@@ -67,7 +67,7 @@ def parse_html_features(html: str, final_url: str, uses_https: bool) -> dict[str
         },
         "security": {
             "uses_https": uses_https,
-            "ssl_certificate_status": "valid" if uses_https else "none",
+            "ssl_certificate_status": "valid" if uses_https else "unknown",
         },
     }
 
@@ -93,3 +93,4 @@ def fetch_and_extract_html(url: str) -> tuple[dict[str, Any], int | None, dict[s
         uses_https=bool(fetched["uses_https"]),
     )
     return features, int(fetched["redirect_count"]), errors
+

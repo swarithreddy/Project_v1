@@ -108,7 +108,8 @@ def extract_url_osint_features(
             "whois_hidden": whois_hidden,
             "contains_suspicious_keywords": any(kw in url_lower for kw in SUSPICIOUS_URL_KEYWORDS),
             "ssl_https": parsed.scheme.lower() == "https",
-            "ssl_certificate_status": "valid" if parsed.scheme.lower() == "https" else "none",
+            "ssl_certificate_status": "valid" if parsed.scheme.lower() == "https" else "unknown",
         },
     }
     return features, errors
+

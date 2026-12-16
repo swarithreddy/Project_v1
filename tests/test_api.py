@@ -37,8 +37,8 @@ class TestFastAPIEndpoints(unittest.TestCase):
         resp = self.client.post("/api/v1/analyze", json=payload)
         self.assertEqual(resp.status_code, 200)
         body = resp.json()
-        self.assertIn(body["classification"], ("phishing", "legitimate"))
-        self.assertIn(body["risk_band"], ("low", "review", "high"))
+        self.assertEqual(body["classification"], "phishing")
+        self.assertIn(body["risk_band"], ("review", "high"))
         self.assertEqual(body["coverage"]["modality_mask_bits"], "1100")
         self.assertGreater(len(body["explanations"]), 0)
         self.assertIn("analysis_id", body)
@@ -46,6 +46,29 @@ class TestFastAPIEndpoints(unittest.TestCase):
         hist = self.client.get("/api/v1/history?limit=5")
         self.assertEqual(hist.status_code, 200)
         self.assertGreaterEqual(len(hist.json()["items"]), 1)
+
+    def test_polarity_phishing_outscores_benign(self) -> None:
+        phish_resp = self.client.post(
+            "/api/v1/analyze",
+            json={
+                "subject": "URGENT: Your Account Has Been Suspended - Action Required",
+                "sender": "security-alert@paypa1-verify-2026.xyz",
+                "body": "Dear customer, click here immediately to verify your account and enter your OTP verification code: http://login-secure-paypal.example-test.xyz/auth?redirect=login&token=9182",
+                "enable_network": False,
+            },
+        ).json()
+        legit_resp = self.client.post(
+            "/api/v1/analyze",
+            json={
+                "subject": "Weekly Engineering Standup Notes",
+                "sender": "alex.chen@company.org",
+                "body": "Hi team, attached are the notes from today's sprint review. Next meeting is Thursday at 10 AM.",
+                "enable_network": False,
+            },
+        ).json()
+        self.assertEqual(phish_resp["classification"], "phishing")
+        self.assertEqual(legit_resp["classification"], "legitimate")
+        self.assertGreater(phish_resp["calibrated_probability"], legit_resp["calibrated_probability"])
 
     def test_ssrf_internal_url_blocked_gracefully(self) -> None:
         resp = self.client.post(

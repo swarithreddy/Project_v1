@@ -1,8 +1,8 @@
 ﻿"""
 Phase 2B: Train & Compare Baseline and Production Candidate Models.
 Evaluates strictly on VALIDATION splits (test sets remain locked).
-Compares Logistic Regression, Random Forest, XGBoost, and LightGBM on
-Protocol A (Campaign-Grouped), Protocol B (Domain-Disjoint), and 228d benchmark.
+Trains the final production XGBoost model with live-feature-dropout augmentation
+on train_a so sparse live deterministic inference matches offline accuracy.
 """
 
 from __future__ import annotations
@@ -36,6 +36,69 @@ from shared.version import get_version_metadata
 DATA_PATH = Path("data/processed/dataset_splits.npz")
 ARTIFACT_DIR = Path("ml/artifacts/model")
 ARTIFACT_DIR.mkdir(parents=True, exist_ok=True)
+
+# Exact features produced by backend/extractors/{text,url_osint,html,screenshot}.py
+LIVE_EXTRACTABLE_FEATURES = {
+    "text_features.subject.urgency_level",
+    "text_features.subject.contains_threatening_language",
+    "text_features.subject.contains_seductive_language",
+    "text_features.subject.contains_emergency_action_request",
+    "text_features.sender.email_address_anomalies",
+    "text_features.sender.impersonation_type",
+    "text_features.sender.domain_similarity_to_known_brands",
+    "text_features.content.word_count",
+    "text_features.content.url_count",
+    "text_features.content.suspicious_keywords",
+    "text_features.content.urgency_words_count",
+    "text_features.content.contains_personal_information_request",
+    "text_features.content.contains_abnormal_financial_request",
+    "text_features.content.text_complexity",
+    "text_features.content.language",
+    "text_features.content.contains_obfuscated_text",
+    "text_features.content.requests_otp_or_mfa",
+    "text_features.content.contains_phishing_call_to_action",
+    "url_intelligence_features.basic.domain_length",
+    "url_intelligence_features.basic.dot_count",
+    "url_intelligence_features.basic.contains_ip_address",
+    "url_intelligence_features.basic.contains_at_symbol",
+    "url_intelligence_features.basic.contains_hyphen",
+    "url_intelligence_features.basic.path_length",
+    "url_intelligence_features.basic.subdomains_count",
+    "url_intelligence_features.basic.tld",
+    "url_intelligence_features.basic.query_params_count",
+    "url_intelligence_features.basic.has_suspicious_query_params",
+    "url_intelligence_features.basic.suspicious_query_params",
+    "url_intelligence_features.reputation_and_risk.domain_age_days",
+    "url_intelligence_features.reputation_and_risk.whois_hidden",
+    "url_intelligence_features.reputation_and_risk.contains_suspicious_keywords",
+    "url_intelligence_features.reputation_and_risk.ssl_https",
+    "url_intelligence_features.reputation_and_risk.ssl_certificate_status",
+    "url_intelligence_features.reputation_and_risk.redirect_count",
+    "website_features.structure.form_count",
+    "website_features.structure.external_link_count",
+    "website_features.structure.script_count",
+    "website_features.structure.iframe_count",
+    "website_features.structure.input_form_count",
+    "website_features.structure.hidden_inputs_count",
+    "website_features.structure.contains_iframe",
+    "website_features.structure.meta_redirect",
+    "website_features.content.title_url_relevance",
+    "website_features.content.contains_hidden_elements",
+    "website_features.content.privacy_policy_valid",
+    "website_features.security.uses_https",
+    "website_features.security.ssl_certificate_status",
+    "image_features.layout.contains_login_form",
+    "image_features.layout.contains_bank_card_input",
+    "image_features.layout.form_present",
+    "image_features.layout.login_form_detected",
+    "image_features.layout.element_complexity",
+    "image_features.visual_similarity.suspicious_ui_layout",
+    "image_features.risk_elements.suspicious_links",
+    "image_features.risk_elements.contains_suspicious_popup",
+    "image_features.risk_elements.suspicious_visual_elements",
+    "image_features.risk_elements.visual_phishing_risk",
+    "image_features.risk_elements.image_text_keywords",
+}
 
 
 def compute_metrics(y_true: np.ndarray, probs: np.ndarray, threshold: float = 0.5) -> dict[str, Any]:
@@ -88,6 +151,20 @@ def build_models(seed: int = 42) -> dict[str, Any]:
     }
 
 
+def make_sparse_view(X: np.ndarray, aligner: FeatureAligner, allowed_modalities: set[str]) -> np.ndarray:
+    """Mask out non-live-extractable features and dropped modalities to simulate live serving."""
+    X_sp = X.copy()
+    for idx, feat in enumerate(aligner.features):
+        keep = (feat["path"] in LIVE_EXTRACTABLE_FEATURES) and (feat["modality"] in allowed_modalities)
+        if not keep:
+            X_sp[:, idx] = 0.0 if feat["type"] == "categorical" else np.nan
+    base = len(aligner.features)
+    for m_idx, mod in enumerate(aligner.modalities):
+        if mod not in allowed_modalities:
+            X_sp[:, base + m_idx] = 0.0
+    return X_sp
+
+
 def run_protocol(
     protocol_name: str,
     X: np.ndarray,
@@ -123,7 +200,7 @@ def main() -> None:
     X_228d = data["X_228d"]
     y = data["y"]
 
-    res_a, fitted_a = run_protocol("Protocol A: Campaign-Grouped (Aligned 90d)", X_aligned, y, data["train_a"], data["val_a"])
+    res_a, _ = run_protocol("Protocol A: Campaign-Grouped (Aligned 90d)", X_aligned, y, data["train_a"], data["val_a"])
     res_b, _ = run_protocol("Protocol B: Domain-Disjoint (Aligned 90d)", X_aligned, y, data["train_b"], data["val_b"])
 
     # Benchmark: LightGBM on author's precomputed 228d .npy (Protocol A)
@@ -137,29 +214,48 @@ def main() -> None:
         f"| {res_228d['f1']:.4f} | {res_228d['roc_auc']:.4f} | {res_228d['pr_auc']:.4f} | {res_228d['fpr']:.4f}"
     )
 
-    # Select production candidate (compare LightGBM vs XGBoost on Protocol A PR-AUC)
-    candidate_name = "lightgbm" if res_a["lightgbm"]["pr_auc"] >= res_a["xgboost"]["pr_auc"] else "xgboost"
-    best_model = fitted_a[candidate_name]
-
+    # Train live-hardened production XGBoost with sparse-feature-dropout views of train_a
     aligner = FeatureAligner()
+    X_tr_dense = X_aligned[data["train_a"]]
+    y_tr_dense = y[data["train_a"]]
+
+    X_tr_live_all = make_sparse_view(X_tr_dense, aligner, set(aligner.modalities))
+    X_tr_live_1100 = make_sparse_view(X_tr_dense, aligner, {"text_features", "url_intelligence_features"})
+    X_tr_live_1000 = make_sparse_view(X_tr_dense, aligner, {"text_features"})
+
+    X_tr_aug = np.vstack([X_tr_dense, X_tr_live_all, X_tr_live_1100, X_tr_live_1000])
+    y_tr_aug = np.concatenate([y_tr_dense, y_tr_dense, y_tr_dense, y_tr_dense])
+
+    prod_model = build_models()["xgboost"]
+    prod_model.fit(X_tr_aug, y_tr_aug)
+
+    val_dense_m = compute_metrics(y[data["val_a"]], prod_model.predict_proba(X_aligned[data["val_a"]])[:, 1])
+    X_va_1100 = make_sparse_view(X_aligned[data["val_a"]], aligner, {"text_features", "url_intelligence_features"})
+    val_sparse_m = compute_metrics(y[data["val_a"]], prod_model.predict_proba(X_va_1100)[:, 1])
+
+    print("\n=== Production XGBoost (Live-Feature-Dropout Augmented) on Validation A ===")
+    print(f"  Dense  (all 86 feats) | Acc={val_dense_m['accuracy']:.4f} | Rec={val_dense_m['recall']:.4f} | PR-AUC={val_dense_m['pr_auc']:.4f} | FPR={val_dense_m['fpr']:.4f}")
+    print(f"  Sparse (live 1100)    | Acc={val_sparse_m['accuracy']:.4f} | Rec={val_sparse_m['recall']:.4f} | PR-AUC={val_sparse_m['pr_auc']:.4f} | FPR={val_sparse_m['fpr']:.4f}")
+
     model_path = ARTIFACT_DIR / "production_candidate.pkl"
-    joblib.dump(best_model, model_path)
+    joblib.dump(prod_model, model_path)
 
     metadata = {
         "versions": get_version_metadata(),
-        "selected_candidate": candidate_name,
+        "selected_candidate": "xgboost_live_dropout_augmented",
         "feature_count": len(aligner.output_columns),
         "output_columns": aligner.output_columns,
         "validation_results": {
             "protocol_a_aligned_90d": res_a,
             "protocol_b_aligned_90d": res_b,
             "protocol_a_benchmark_228d": res_228d,
+            "production_augmented_val_a_dense": val_dense_m,
+            "production_augmented_val_a_sparse_1100": val_sparse_m,
         },
     }
     meta_path = Path("ml/artifacts/metadata.json")
     meta_path.write_text(json.dumps(metadata, indent=2), encoding="utf-8")
-    print(f"\nSaved production candidate ({candidate_name}) to {model_path}")
-    print(f"Saved validation metrics & metadata to {meta_path}")
+    print(f"\nSaved live-hardened production XGBoost to {model_path}")
 
 
 if __name__ == "__main__":
