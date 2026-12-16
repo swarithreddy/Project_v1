@@ -1,0 +1,1142 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_version": "phishmmf-v1.0",
+  "total_samples": 11836,
+  "modality_mask_order": [
+    "text_features",
+    "url_intelligence_features",
+    "image_features",
+    "website_features"
+  ],
+  "benchmark_npy_dims": 228,
+  "atomic_feature_count": 86,
+  "features": [
+    {
+      "index": 0,
+      "path": "image_features.layout.contains_bank_card_input",
+      "modality": "image_features",
+      "type": "bool",
+      "extraction_tier": "vision_or_vlm",
+      "missing_rate": 0.5706,
+      "stats": {
+        "true_count": 1
+      }
+    },
+    {
+      "index": 1,
+      "path": "image_features.layout.contains_login_form",
+      "modality": "image_features",
+      "type": "bool",
+      "extraction_tier": "vision_or_vlm",
+      "missing_rate": 0.5706,
+      "stats": {
+        "true_count": 43
+      }
+    },
+    {
+      "index": 2,
+      "path": "image_features.layout.element_complexity",
+      "modality": "image_features",
+      "type": "numeric",
+      "extraction_tier": "vision_or_vlm",
+      "missing_rate": 0.5706,
+      "stats": {
+        "min": 0.0,
+        "max": 0.85
+      }
+    },
+    {
+      "index": 3,
+      "path": "image_features.layout.form_present",
+      "modality": "image_features",
+      "type": "bool",
+      "extraction_tier": "vision_or_vlm",
+      "missing_rate": 0.5706,
+      "stats": {
+        "true_count": 1031
+      }
+    },
+    {
+      "index": 4,
+      "path": "image_features.layout.login_form_detected",
+      "modality": "image_features",
+      "type": "bool",
+      "extraction_tier": "vision_or_vlm",
+      "missing_rate": 0.5706,
+      "stats": {
+        "true_count": 42
+      }
+    },
+    {
+      "index": 5,
+      "path": "image_features.risk_elements.contains_suspicious_popup",
+      "modality": "image_features",
+      "type": "bool",
+      "extraction_tier": "vision_or_vlm",
+      "missing_rate": 0.5706,
+      "stats": {
+        "true_count": 15
+      }
+    },
+    {
+      "index": 6,
+      "path": "image_features.risk_elements.image_text_keywords",
+      "modality": "image_features",
+      "type": "list_len",
+      "extraction_tier": "vision_or_vlm",
+      "missing_rate": 0.5706,
+      "stats": {
+        "max_len": 37
+      }
+    },
+    {
+      "index": 7,
+      "path": "image_features.risk_elements.suspicious_links",
+      "modality": "image_features",
+      "type": "numeric",
+      "extraction_tier": "vision_or_vlm",
+      "missing_rate": 0.5706,
+      "stats": {
+        "min": 0.0,
+        "max": 3.0
+      }
+    },
+    {
+      "index": 8,
+      "path": "image_features.risk_elements.suspicious_visual_elements",
+      "modality": "image_features",
+      "type": "numeric",
+      "extraction_tier": "vision_or_vlm",
+      "missing_rate": 0.5706,
+      "stats": {
+        "min": 0.0,
+        "max": 3.0
+      }
+    },
+    {
+      "index": 9,
+      "path": "image_features.risk_elements.visual_phishing_risk",
+      "modality": "image_features",
+      "type": "numeric",
+      "extraction_tier": "vision_or_vlm",
+      "missing_rate": 0.5706,
+      "stats": {
+        "min": 0.0,
+        "max": 0.8
+      }
+    },
+    {
+      "index": 10,
+      "path": "image_features.visual_similarity.brand_mismatch",
+      "modality": "image_features",
+      "type": "bool",
+      "extraction_tier": "vision_or_vlm",
+      "missing_rate": 0.5706,
+      "stats": {
+        "true_count": 529
+      }
+    },
+    {
+      "index": 11,
+      "path": "image_features.visual_similarity.brand_visual_similarity",
+      "modality": "image_features",
+      "type": "numeric",
+      "extraction_tier": "vision_or_vlm",
+      "missing_rate": 0.5706,
+      "stats": {
+        "min": 0.0,
+        "max": 0.95
+      }
+    },
+    {
+      "index": 12,
+      "path": "image_features.visual_similarity.favicon_matches_brand",
+      "modality": "image_features",
+      "type": "bool",
+      "extraction_tier": "vision_or_vlm",
+      "missing_rate": 0.5706,
+      "stats": {
+        "true_count": 259
+      }
+    },
+    {
+      "index": 13,
+      "path": "image_features.visual_similarity.logo_similarity_to_known_brands",
+      "modality": "image_features",
+      "type": "numeric",
+      "extraction_tier": "vision_or_vlm",
+      "missing_rate": 0.5706,
+      "stats": {
+        "min": 0.0,
+        "max": 0.95
+      }
+    },
+    {
+      "index": 14,
+      "path": "image_features.visual_similarity.suspicious_ui_layout",
+      "modality": "image_features",
+      "type": "bool",
+      "extraction_tier": "vision_or_vlm",
+      "missing_rate": 0.5706,
+      "stats": {
+        "true_count": 310
+      }
+    },
+    {
+      "index": 15,
+      "path": "image_features.visual_similarity.visual_similarity_score",
+      "modality": "image_features",
+      "type": "numeric",
+      "extraction_tier": "vision_or_vlm",
+      "missing_rate": 0.5706,
+      "stats": {
+        "min": 0.0,
+        "max": 0.95
+      }
+    },
+    {
+      "index": 16,
+      "path": "text_features.content.contains_abnormal_financial_request",
+      "modality": "text_features",
+      "type": "bool",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "true_count": 1890
+      }
+    },
+    {
+      "index": 17,
+      "path": "text_features.content.contains_obfuscated_text",
+      "modality": "text_features",
+      "type": "bool",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "true_count": 616
+      }
+    },
+    {
+      "index": 18,
+      "path": "text_features.content.contains_personal_information_request",
+      "modality": "text_features",
+      "type": "bool",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "true_count": 881
+      }
+    },
+    {
+      "index": 19,
+      "path": "text_features.content.contains_phishing_call_to_action",
+      "modality": "text_features",
+      "type": "bool",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "true_count": 5147
+      }
+    },
+    {
+      "index": 20,
+      "path": "text_features.content.grammar_errors",
+      "modality": "text_features",
+      "type": "numeric",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "min": 0.0,
+        "max": 45.0
+      }
+    },
+    {
+      "index": 21,
+      "path": "text_features.content.language",
+      "modality": "text_features",
+      "type": "categorical",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "unique_count": 25,
+        "top_categories": [
+          "en",
+          "zh",
+          "de",
+          "pt",
+          "unknown",
+          "nl",
+          "fr",
+          "es",
+          "pt-BR",
+          "English",
+          "pt-br",
+          "French",
+          "Portuguese",
+          "sl",
+          "it"
+        ]
+      }
+    },
+    {
+      "index": 22,
+      "path": "text_features.content.requests_otp_or_mfa",
+      "modality": "text_features",
+      "type": "bool",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "true_count": 19
+      }
+    },
+    {
+      "index": 23,
+      "path": "text_features.content.spelling_errors",
+      "modality": "text_features",
+      "type": "numeric",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "min": 0.0,
+        "max": 20.0
+      }
+    },
+    {
+      "index": 24,
+      "path": "text_features.content.surgent_keywords",
+      "modality": "text_features",
+      "type": "list_len",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.9999,
+      "stats": {
+        "max_len": 4
+      }
+    },
+    {
+      "index": 25,
+      "path": "text_features.content.suspicious_keywords",
+      "modality": "text_features",
+      "type": "list_len",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0085,
+      "stats": {
+        "max_len": 13
+      }
+    },
+    {
+      "index": 26,
+      "path": "text_features.content.text_complexity",
+      "modality": "text_features",
+      "type": "numeric",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "min": 0.0,
+        "max": 85.3
+      }
+    },
+    {
+      "index": 27,
+      "path": "text_features.content.text_sentiment",
+      "modality": "text_features",
+      "type": "categorical",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "unique_count": 20,
+        "top_categories": [
+          "Neutral",
+          "Positive",
+          "Negative",
+          "unknown",
+          "neutral-negative",
+          "promotional",
+          "persuasive",
+          "neutral-positive",
+          "neutral_negative",
+          "cautionary",
+          "neutral_to_positive",
+          "Persuasive",
+          "seductive",
+          "technical",
+          "satirical"
+        ]
+      }
+    },
+    {
+      "index": 28,
+      "path": "text_features.content.text_sentiment_score",
+      "modality": "text_features",
+      "type": "numeric",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "min": -0.85,
+        "max": 0.9
+      }
+    },
+    {
+      "index": 29,
+      "path": "text_features.content.text_similarity_to_legitimate_emails",
+      "modality": "text_features",
+      "type": "numeric",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    {
+      "index": 30,
+      "path": "text_features.content.urgency_words_count",
+      "modality": "text_features",
+      "type": "numeric",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "min": 0.0,
+        "max": 38.0
+      }
+    },
+    {
+      "index": 31,
+      "path": "text_features.content.url_count",
+      "modality": "text_features",
+      "type": "numeric",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.0084,
+      "stats": {
+        "min": 0.0,
+        "max": 237.0
+      }
+    },
+    {
+      "index": 32,
+      "path": "text_features.content.word_count",
+      "modality": "text_features",
+      "type": "numeric",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.0084,
+      "stats": {
+        "min": 0.0,
+        "max": 34789.0
+      }
+    },
+    {
+      "index": 33,
+      "path": "text_features.sender.domain_similarity_to_known_brands",
+      "modality": "text_features",
+      "type": "numeric",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    {
+      "index": 34,
+      "path": "text_features.sender.email_address_anomalies",
+      "modality": "text_features",
+      "type": "categorical",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "unique_count": 493,
+        "top_categories": [
+          "unknown",
+          "suspicious_domain",
+          "none",
+          "mismatched_domain",
+          "invalid_format",
+          "domain_mismatch",
+          "unusual_domain",
+          "unusual_characters",
+          "mismatch_with_display_name",
+          "irregular_domain",
+          "mismatch_domain",
+          "suspicious_domain_mismatch",
+          "suspicious domain",
+          "suspicious_subdomain",
+          "domain mismatch"
+        ]
+      }
+    },
+    {
+      "index": 35,
+      "path": "text_features.sender.impersonation_type",
+      "modality": "text_features",
+      "type": "categorical",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "unique_count": 147,
+        "top_categories": [
+          "unknown",
+          "brand_impersonation",
+          "none",
+          "financial_institution",
+          "romance_scam",
+          "service_impersonation",
+          "academic_conference",
+          "service_provider",
+          "Brand Impersonation",
+          "academic_journal",
+          "romance_scams",
+          "academic",
+          "logistics_service",
+          "government_agency",
+          "domain_impersonation"
+        ]
+      }
+    },
+    {
+      "index": 36,
+      "path": "text_features.sender.sender_reputation_score",
+      "modality": "text_features",
+      "type": "numeric",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "min": 0.0,
+        "max": 13.98
+      }
+    },
+    {
+      "index": 37,
+      "path": "text_features.subject.contains_emergency_action_request",
+      "modality": "text_features",
+      "type": "bool",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "true_count": 2620
+      }
+    },
+    {
+      "index": 38,
+      "path": "text_features.subject.contains_seductive_language",
+      "modality": "text_features",
+      "type": "bool",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "true_count": 3217
+      }
+    },
+    {
+      "index": 39,
+      "path": "text_features.subject.contains_threatening_language",
+      "modality": "text_features",
+      "type": "bool",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "true_count": 150
+      }
+    },
+    {
+      "index": 40,
+      "path": "text_features.subject.sentiment_label",
+      "modality": "text_features",
+      "type": "categorical",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "unique_count": 4,
+        "top_categories": [
+          "Neutral",
+          "Positive",
+          "Negative",
+          "unknown"
+        ]
+      }
+    },
+    {
+      "index": 41,
+      "path": "text_features.subject.sentiment_score",
+      "modality": "text_features",
+      "type": "numeric",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "min": -0.85,
+        "max": 0.85
+      }
+    },
+    {
+      "index": 42,
+      "path": "text_features.subject.urgency_level",
+      "modality": "text_features",
+      "type": "categorical",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.0084,
+      "stats": {
+        "unique_count": 5,
+        "top_categories": [
+          "unknown",
+          "High",
+          "Moderate",
+          "Low",
+          "Neutral"
+        ]
+      }
+    },
+    {
+      "index": 43,
+      "path": "url_intelligence_features.basic.contains_at_symbol",
+      "modality": "url_intelligence_features",
+      "type": "bool",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1617,
+      "stats": {
+        "true_count": 864
+      }
+    },
+    {
+      "index": 44,
+      "path": "url_intelligence_features.basic.contains_hyphen",
+      "modality": "url_intelligence_features",
+      "type": "bool",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1617,
+      "stats": {
+        "true_count": 1804
+      }
+    },
+    {
+      "index": 45,
+      "path": "url_intelligence_features.basic.contains_ip_address",
+      "modality": "url_intelligence_features",
+      "type": "bool",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1617,
+      "stats": {
+        "true_count": 114
+      }
+    },
+    {
+      "index": 46,
+      "path": "url_intelligence_features.basic.domain_length",
+      "modality": "url_intelligence_features",
+      "type": "numeric",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1617,
+      "stats": {
+        "min": 0.0,
+        "max": 108.0
+      }
+    },
+    {
+      "index": 47,
+      "path": "url_intelligence_features.basic.dot_count",
+      "modality": "url_intelligence_features",
+      "type": "numeric",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1617,
+      "stats": {
+        "min": 0.0,
+        "max": 10.0
+      }
+    },
+    {
+      "index": 48,
+      "path": "url_intelligence_features.basic.has_suspicious_query_params",
+      "modality": "url_intelligence_features",
+      "type": "bool",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.1617,
+      "stats": {
+        "true_count": 2079
+      }
+    },
+    {
+      "index": 49,
+      "path": "url_intelligence_features.basic.path_length",
+      "modality": "url_intelligence_features",
+      "type": "numeric",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1617,
+      "stats": {
+        "min": 0.0,
+        "max": 2498.0
+      }
+    },
+    {
+      "index": 50,
+      "path": "url_intelligence_features.basic.query_params_count",
+      "modality": "url_intelligence_features",
+      "type": "numeric",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1617,
+      "stats": {
+        "min": 0.0,
+        "max": 30.0
+      }
+    },
+    {
+      "index": 51,
+      "path": "url_intelligence_features.basic.subdomains_count",
+      "modality": "url_intelligence_features",
+      "type": "numeric",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1617,
+      "stats": {
+        "min": 0.0,
+        "max": 6.0
+      }
+    },
+    {
+      "index": 52,
+      "path": "url_intelligence_features.basic.suspicious_query_params",
+      "modality": "url_intelligence_features",
+      "type": "list_len",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.1617,
+      "stats": {
+        "max_len": 22
+      }
+    },
+    {
+      "index": 53,
+      "path": "url_intelligence_features.basic.tld",
+      "modality": "url_intelligence_features",
+      "type": "categorical",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1617,
+      "stats": {
+        "unique_count": 186,
+        "top_categories": [
+          "com",
+          "unknown",
+          "org",
+          "net",
+          "ie",
+          "co",
+          "cn",
+          ".com",
+          "app",
+          "info",
+          "in",
+          "co.uk",
+          "de",
+          "shop",
+          "edu"
+        ]
+      }
+    },
+    {
+      "index": 54,
+      "path": "url_intelligence_features.reputation_and_risk.brand_similarity_score",
+      "modality": "url_intelligence_features",
+      "type": "numeric",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.1617,
+      "stats": {
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    {
+      "index": 55,
+      "path": "url_intelligence_features.reputation_and_risk.ca_trust_score",
+      "modality": "url_intelligence_features",
+      "type": "numeric",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.1617,
+      "stats": {
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    {
+      "index": 56,
+      "path": "url_intelligence_features.reputation_and_risk.contains_suspicious_keywords",
+      "modality": "url_intelligence_features",
+      "type": "bool",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.1617,
+      "stats": {
+        "true_count": 202
+      }
+    },
+    {
+      "index": 57,
+      "path": "url_intelligence_features.reputation_and_risk.domain_age_days",
+      "modality": "url_intelligence_features",
+      "type": "numeric",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1617,
+      "stats": {
+        "min": 0.0,
+        "max": 31536000.0
+      }
+    },
+    {
+      "index": 58,
+      "path": "url_intelligence_features.reputation_and_risk.domain_similarity_score",
+      "modality": "url_intelligence_features",
+      "type": "numeric",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.1617,
+      "stats": {
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    {
+      "index": 59,
+      "path": "url_intelligence_features.reputation_and_risk.is_blacklisted",
+      "modality": "url_intelligence_features",
+      "type": "bool",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.1617,
+      "stats": {
+        "true_count": 1
+      }
+    },
+    {
+      "index": 60,
+      "path": "url_intelligence_features.reputation_and_risk.redirect_count",
+      "modality": "url_intelligence_features",
+      "type": "numeric",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1617,
+      "stats": {
+        "min": 0.0,
+        "max": 3.0
+      }
+    },
+    {
+      "index": 61,
+      "path": "url_intelligence_features.reputation_and_risk.risk_score",
+      "modality": "url_intelligence_features",
+      "type": "numeric",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.1617,
+      "stats": {
+        "min": 0.0,
+        "max": 80.0
+      }
+    },
+    {
+      "index": 62,
+      "path": "url_intelligence_features.reputation_and_risk.ssl_certificate_status",
+      "modality": "url_intelligence_features",
+      "type": "categorical",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1617,
+      "stats": {
+        "unique_count": 3,
+        "top_categories": [
+          "unknown",
+          "valid",
+          "unsigned"
+        ]
+      }
+    },
+    {
+      "index": 63,
+      "path": "url_intelligence_features.reputation_and_risk.ssl_https",
+      "modality": "url_intelligence_features",
+      "type": "bool",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1617,
+      "stats": {
+        "true_count": 2510
+      }
+    },
+    {
+      "index": 64,
+      "path": "url_intelligence_features.reputation_and_risk.suspicious_subdomains",
+      "modality": "url_intelligence_features",
+      "type": "list_len",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.1617,
+      "stats": {
+        "max_len": 4
+      }
+    },
+    {
+      "index": 65,
+      "path": "url_intelligence_features.reputation_and_risk.whois_hidden",
+      "modality": "url_intelligence_features",
+      "type": "bool",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1617,
+      "stats": {
+        "true_count": 4974
+      }
+    },
+    {
+      "index": 66,
+      "path": "website_features.content.contains_abnormal_redirect",
+      "modality": "website_features",
+      "type": "bool",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.1153,
+      "stats": {
+        "true_count": 367
+      }
+    },
+    {
+      "index": 67,
+      "path": "website_features.content.contains_hidden_elements",
+      "modality": "website_features",
+      "type": "bool",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.1153,
+      "stats": {
+        "true_count": 873
+      }
+    },
+    {
+      "index": 68,
+      "path": "website_features.content.content_similarity_to_legitimate_site",
+      "modality": "website_features",
+      "type": "numeric",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.1153,
+      "stats": {
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    {
+      "index": 69,
+      "path": "website_features.content.dynamic_script_behavior",
+      "modality": "website_features",
+      "type": "categorical",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.1153,
+      "stats": {
+        "unique_count": 215,
+        "top_categories": [
+          "unknown",
+          "redirects after 1 second",
+          "redirect",
+          "redirects to suspicious URL",
+          "auto-submit form",
+          "language detection and switching",
+          "redirects based on URL hash",
+          "Redirects based on fingerprint",
+          "redirects based on ad-blocking detection",
+          "redirects to external URL",
+          "redirects after timeout",
+          "redirects based on URL parameter",
+          "redirects to /lander",
+          "Redirects based on fingerprinting",
+          ""
+        ]
+      }
+    },
+    {
+      "index": 70,
+      "path": "website_features.content.privacy_policy_valid",
+      "modality": "website_features",
+      "type": "bool",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.1153,
+      "stats": {
+        "true_count": 646
+      }
+    },
+    {
+      "index": 71,
+      "path": "website_features.content.title_url_relevance",
+      "modality": "website_features",
+      "type": "numeric",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.1153,
+      "stats": {
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    {
+      "index": 72,
+      "path": "website_features.security.ca_trust_score",
+      "modality": "website_features",
+      "type": "numeric",
+      "extraction_tier": "nlp_or_llm",
+      "missing_rate": 0.1153,
+      "stats": {
+        "min": 0.0,
+        "max": 1.0
+      }
+    },
+    {
+      "index": 73,
+      "path": "website_features.security.domain_registration_country",
+      "modality": "website_features",
+      "type": "categorical",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1153,
+      "stats": {
+        "unique_count": 7,
+        "top_categories": [
+          "unknown",
+          "China",
+          "CN",
+          "US",
+          "India",
+          "IN",
+          "GB"
+        ]
+      }
+    },
+    {
+      "index": 74,
+      "path": "website_features.security.server_country_match_domain",
+      "modality": "website_features",
+      "type": "bool",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1153,
+      "stats": {
+        "true_count": 92
+      }
+    },
+    {
+      "index": 75,
+      "path": "website_features.security.server_location",
+      "modality": "website_features",
+      "type": "categorical",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1153,
+      "stats": {
+        "unique_count": 8,
+        "top_categories": [
+          "unknown",
+          "Ubuntu",
+          "Hong Kong",
+          "Debian",
+          "10.165.135.239",
+          "ap-southeast-1.compute.internal",
+          "homepages.inf.ed.ac.uk",
+          "China"
+        ]
+      }
+    },
+    {
+      "index": 76,
+      "path": "website_features.security.ssl_certificate_status",
+      "modality": "website_features",
+      "type": "categorical",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1153,
+      "stats": {
+        "unique_count": 2,
+        "top_categories": [
+          "unknown",
+          "valid"
+        ]
+      }
+    },
+    {
+      "index": 77,
+      "path": "website_features.security.uses_https",
+      "modality": "website_features",
+      "type": "bool",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1153,
+      "stats": {
+        "true_count": 2049
+      }
+    },
+    {
+      "index": 78,
+      "path": "website_features.structure.contains_iframe",
+      "modality": "website_features",
+      "type": "bool",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1153,
+      "stats": {
+        "true_count": 194
+      }
+    },
+    {
+      "index": 79,
+      "path": "website_features.structure.external_link_count",
+      "modality": "website_features",
+      "type": "numeric",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1153,
+      "stats": {
+        "min": 0.0,
+        "max": 161.0
+      }
+    },
+    {
+      "index": 80,
+      "path": "website_features.structure.form_count",
+      "modality": "website_features",
+      "type": "numeric",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1153,
+      "stats": {
+        "min": 0.0,
+        "max": 11.0
+      }
+    },
+    {
+      "index": 81,
+      "path": "website_features.structure.hidden_inputs_count",
+      "modality": "website_features",
+      "type": "numeric",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1153,
+      "stats": {
+        "min": 0.0,
+        "max": 22.0
+      }
+    },
+    {
+      "index": 82,
+      "path": "website_features.structure.iframe_count",
+      "modality": "website_features",
+      "type": "numeric",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1153,
+      "stats": {
+        "min": 0.0,
+        "max": 5.0
+      }
+    },
+    {
+      "index": 83,
+      "path": "website_features.structure.input_form_count",
+      "modality": "website_features",
+      "type": "numeric",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1153,
+      "stats": {
+        "min": 0.0,
+        "max": 25.0
+      }
+    },
+    {
+      "index": 84,
+      "path": "website_features.structure.meta_redirect",
+      "modality": "website_features",
+      "type": "bool",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1153,
+      "stats": {
+        "true_count": 271
+      }
+    },
+    {
+      "index": 85,
+      "path": "website_features.structure.script_count",
+      "modality": "website_features",
+      "type": "numeric",
+      "extraction_tier": "deterministic",
+      "missing_rate": 0.1153,
+      "stats": {
+        "min": 0.0,
+        "max": 70.0
+      }
+    }
+  ]
+}

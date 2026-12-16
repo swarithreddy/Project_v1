@@ -1,0 +1,8 @@
+﻿.venv/
+__pycache__/
+*.pyc
+data/raw/
+ml/artifacts/model/*.pkl
+ml/artifacts/model/*.txt
+ml/artifacts/calibrator/*.pkl
+.env
