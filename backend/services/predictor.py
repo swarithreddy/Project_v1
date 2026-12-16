@@ -1,4 +1,4 @@
-﻿"""Core prediction orchestrator combining deterministic extractors, FeatureAligner, XGBoost, and SHAP."""
+﻿"""Core prediction orchestrator combining deterministic extractors, Playwright visual capture, FeatureAligner, XGBoost, and SHAP."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import numpy as np
 import shap
 
 from backend.extractors.html import fetch_and_extract_html
+from backend.extractors.screenshot import capture_and_extract_visual_features
 from backend.extractors.text import extract_text_features
 from backend.extractors.url_osint import extract_url_osint_features
 from shared.aligner import FeatureAligner
@@ -82,6 +83,7 @@ class PhishingPredictor:
         sender: str = "",
         url: str = "",
         enable_network: bool = True,
+        enable_visual: bool = False,
     ) -> dict[str, Any]:
         extraction_errors: dict[str, str] = {}
 
@@ -105,14 +107,20 @@ class PhishingPredictor:
             if redirect_count is not None and url_feats:
                 url_feats.setdefault("reputation_and_risk", {})["redirect_count"] = redirect_count
 
+        # 4. Optional SSRF-protected Playwright visual/layout extraction (4th modality)
+        image_feats: dict[str, Any] = {}
+        if target_url and enable_visual:
+            image_feats, vis_errs = capture_and_extract_visual_features(target_url)
+            extraction_errors.update(vis_errs)
+
         record = {
             "text_features": text_feats,
             "url_intelligence_features": url_feats,
-            "image_features": {},
+            "image_features": image_feats,
             "website_features": web_feats,
         }
 
-        # 4. Shared Feature Alignment
+        # 5. Shared Feature Alignment
         vec, align_meta = self.aligner.transform_one(record, extraction_errors=extraction_errors)
 
         # Fallback: never guess when zero modalities were extracted
@@ -134,7 +142,7 @@ class PhishingPredictor:
                 "versions": get_version_metadata(),
             }
 
-        # 5. Calibrated ML Inference + Evidence-Backed SHAP
+        # 6. Calibrated ML Inference + Evidence-Backed SHAP
         raw_prob = float(self.model.predict_proba(vec.reshape(1, -1))[0, 1])
         cal_prob = float(self.calibrator.predict_proba(np.array([raw_prob]))[0])
         classification, risk_band = self._classify_band(cal_prob)

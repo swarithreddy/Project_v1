@@ -80,8 +80,7 @@
         <input id="url" type="text" placeholder="https://example.com/login" />
         <div class="row">
           <label style="margin:0; display:flex; gap:6px; align-items:center;">
-            <input id="enableNetwork" type="checkbox" /> Enable live SSRF-protected DNS/RDAP &amp; HTML fetch
-          </label>
+            <input id="enableNetwork" type="checkbox" /> Enable live SSRF-protected DNS/RDAP &amp; HTML fetch</label><label style="margin:0; display:flex; gap:6px; align-items:center;"><input id="enableVisual" type="checkbox" /> Enable Playwright visual scan (4th modality)</label>
         </div>
         <div class="row">
           <button id="analyzeBtn" onclick="analyze()">Analyze Submission</button>
@@ -177,7 +176,7 @@
           sender: document.getElementById("sender").value,
           body: document.getElementById("body").value,
           url: document.getElementById("url").value,
-          enable_network: document.getElementById("enableNetwork").checked
+          enable_network: document.getElementById("enableNetwork").checked, enable_visual: document.getElementById("enableVisual").checked
         };
         const r = await fetch(`${API}/api/v1/analyze`, {
           method: "POST",
@@ -239,3 +238,4 @@
   </script>
 </body>
 </html>
+

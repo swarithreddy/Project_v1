@@ -50,6 +50,10 @@ class AnalyzeRequest(BaseModel):
         default=True,
         description="Enable SSRF-protected live DNS/RDAP and HTML inspection.",
     )
+    enable_visual: bool = Field(
+        default=False,
+        description="Enable SSRF-protected Playwright headless visual layout extraction (4th modality).",
+    )
 
 
 @app.get("/", include_in_schema=False)
@@ -71,6 +75,7 @@ def analyze_submission(req: AnalyzeRequest) -> dict[str, Any]:
         sender=req.sender,
         url=req.url,
         enable_network=req.enable_network,
+        enable_visual=req.enable_visual,
     )
     summary = req.subject.strip() or req.url.strip() or req.body.strip()[:80] or "(empty input)"
     record_id = get_history_store().save(summary, result)
