@@ -7,3 +7,4 @@ ml/artifacts/model/*.txt
 ml/artifacts/calibrator/*.pkl
 .env
 data/processed/*.npz
+*.db

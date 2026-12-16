@@ -3,7 +3,7 @@
 VERSIONS = {
     "dataset_version": "phishmmf-v1.0",
     "feature_schema_version": "1.0.0",
-    "extractor_version": "0.0.0-not-implemented",
+    "extractor_version": "1.0.0-deterministic",
     "model_version": "1.0.0-baseline",
     "calibrator_version": "1.0.0",
 }
