@@ -1,0 +1,244 @@
+{
+  "versions": {
+    "dataset_version": "phishmmf-v1.0",
+    "feature_schema_version": "1.0.0",
+    "extractor_version": "0.0.0-not-implemented",
+    "model_version": "1.0.0-baseline",
+    "calibrator_version": "0.0.0-uncalibrated"
+  },
+  "selected_candidate": "xgboost",
+  "feature_count": 90,
+  "output_columns": [
+    "image_features.layout.contains_bank_card_input",
+    "image_features.layout.contains_login_form",
+    "image_features.layout.element_complexity",
+    "image_features.layout.form_present",
+    "image_features.layout.login_form_detected",
+    "image_features.risk_elements.contains_suspicious_popup",
+    "image_features.risk_elements.image_text_keywords",
+    "image_features.risk_elements.suspicious_links",
+    "image_features.risk_elements.suspicious_visual_elements",
+    "image_features.risk_elements.visual_phishing_risk",
+    "image_features.visual_similarity.brand_mismatch",
+    "image_features.visual_similarity.brand_visual_similarity",
+    "image_features.visual_similarity.favicon_matches_brand",
+    "image_features.visual_similarity.logo_similarity_to_known_brands",
+    "image_features.visual_similarity.suspicious_ui_layout",
+    "image_features.visual_similarity.visual_similarity_score",
+    "text_features.content.contains_abnormal_financial_request",
+    "text_features.content.contains_obfuscated_text",
+    "text_features.content.contains_personal_information_request",
+    "text_features.content.contains_phishing_call_to_action",
+    "text_features.content.grammar_errors",
+    "text_features.content.language",
+    "text_features.content.requests_otp_or_mfa",
+    "text_features.content.spelling_errors",
+    "text_features.content.surgent_keywords",
+    "text_features.content.suspicious_keywords",
+    "text_features.content.text_complexity",
+    "text_features.content.text_sentiment",
+    "text_features.content.text_sentiment_score",
+    "text_features.content.text_similarity_to_legitimate_emails",
+    "text_features.content.urgency_words_count",
+    "text_features.content.url_count",
+    "text_features.content.word_count",
+    "text_features.sender.domain_similarity_to_known_brands",
+    "text_features.sender.email_address_anomalies",
+    "text_features.sender.impersonation_type",
+    "text_features.sender.sender_reputation_score",
+    "text_features.subject.contains_emergency_action_request",
+    "text_features.subject.contains_seductive_language",
+    "text_features.subject.contains_threatening_language",
+    "text_features.subject.sentiment_label",
+    "text_features.subject.sentiment_score",
+    "text_features.subject.urgency_level",
+    "url_intelligence_features.basic.contains_at_symbol",
+    "url_intelligence_features.basic.contains_hyphen",
+    "url_intelligence_features.basic.contains_ip_address",
+    "url_intelligence_features.basic.domain_length",
+    "url_intelligence_features.basic.dot_count",
+    "url_intelligence_features.basic.has_suspicious_query_params",
+    "url_intelligence_features.basic.path_length",
+    "url_intelligence_features.basic.query_params_count",
+    "url_intelligence_features.basic.subdomains_count",
+    "url_intelligence_features.basic.suspicious_query_params",
+    "url_intelligence_features.basic.tld",
+    "url_intelligence_features.reputation_and_risk.brand_similarity_score",
+    "url_intelligence_features.reputation_and_risk.ca_trust_score",
+    "url_intelligence_features.reputation_and_risk.contains_suspicious_keywords",
+    "url_intelligence_features.reputation_and_risk.domain_age_days",
+    "url_intelligence_features.reputation_and_risk.domain_similarity_score",
+    "url_intelligence_features.reputation_and_risk.is_blacklisted",
+    "url_intelligence_features.reputation_and_risk.redirect_count",
+    "url_intelligence_features.reputation_and_risk.risk_score",
+    "url_intelligence_features.reputation_and_risk.ssl_certificate_status",
+    "url_intelligence_features.reputation_and_risk.ssl_https",
+    "url_intelligence_features.reputation_and_risk.suspicious_subdomains",
+    "url_intelligence_features.reputation_and_risk.whois_hidden",
+    "website_features.content.contains_abnormal_redirect",
+    "website_features.content.contains_hidden_elements",
+    "website_features.content.content_similarity_to_legitimate_site",
+    "website_features.content.dynamic_script_behavior",
+    "website_features.content.privacy_policy_valid",
+    "website_features.content.title_url_relevance",
+    "website_features.security.ca_trust_score",
+    "website_features.security.domain_registration_country",
+    "website_features.security.server_country_match_domain",
+    "website_features.security.server_location",
+    "website_features.security.ssl_certificate_status",
+    "website_features.security.uses_https",
+    "website_features.structure.contains_iframe",
+    "website_features.structure.external_link_count",
+    "website_features.structure.form_count",
+    "website_features.structure.hidden_inputs_count",
+    "website_features.structure.iframe_count",
+    "website_features.structure.input_form_count",
+    "website_features.structure.meta_redirect",
+    "website_features.structure.script_count",
+    "mask.text_features",
+    "mask.url_intelligence_features",
+    "mask.image_features",
+    "mask.website_features"
+  ],
+  "validation_results": {
+    "protocol_a_aligned_90d": {
+      "logistic_regression": {
+        "accuracy": 0.9492,
+        "precision": 0.9644,
+        "recall": 0.9346,
+        "f1": 0.9493,
+        "roc_auc": 0.9775,
+        "pr_auc": 0.9842,
+        "fpr": 0.0356,
+        "confusion_matrix": {
+          "tn": 785,
+          "fp": 29,
+          "fn": 55,
+          "tp": 786
+        }
+      },
+      "random_forest": {
+        "accuracy": 0.9734,
+        "precision": 0.9878,
+        "recall": 0.9596,
+        "f1": 0.9735,
+        "roc_auc": 0.9901,
+        "pr_auc": 0.9926,
+        "fpr": 0.0123,
+        "confusion_matrix": {
+          "tn": 804,
+          "fp": 10,
+          "fn": 34,
+          "tp": 807
+        }
+      },
+      "xgboost": {
+        "accuracy": 0.9782,
+        "precision": 0.9903,
+        "recall": 0.9667,
+        "f1": 0.9783,
+        "roc_auc": 0.9892,
+        "pr_auc": 0.9923,
+        "fpr": 0.0098,
+        "confusion_matrix": {
+          "tn": 806,
+          "fp": 8,
+          "fn": 28,
+          "tp": 813
+        }
+      },
+      "lightgbm": {
+        "accuracy": 0.9789,
+        "precision": 0.9915,
+        "recall": 0.9667,
+        "f1": 0.9789,
+        "roc_auc": 0.9878,
+        "pr_auc": 0.9908,
+        "fpr": 0.0086,
+        "confusion_matrix": {
+          "tn": 807,
+          "fp": 7,
+          "fn": 28,
+          "tp": 813
+        }
+      }
+    },
+    "protocol_b_aligned_90d": {
+      "logistic_regression": {
+        "accuracy": 0.9732,
+        "precision": 0.962,
+        "recall": 0.9909,
+        "f1": 0.9763,
+        "roc_auc": 0.9947,
+        "pr_auc": 0.9938,
+        "fpr": 0.0489,
+        "confusion_matrix": {
+          "tn": 836,
+          "fp": 43,
+          "fn": 10,
+          "tp": 1090
+        }
+      },
+      "random_forest": {
+        "accuracy": 0.9666,
+        "precision": 0.9896,
+        "recall": 0.95,
+        "f1": 0.9694,
+        "roc_auc": 0.9969,
+        "pr_auc": 0.9974,
+        "fpr": 0.0125,
+        "confusion_matrix": {
+          "tn": 868,
+          "fp": 11,
+          "fn": 55,
+          "tp": 1045
+        }
+      },
+      "xgboost": {
+        "accuracy": 0.9672,
+        "precision": 0.9933,
+        "recall": 0.9473,
+        "f1": 0.9698,
+        "roc_auc": 0.9941,
+        "pr_auc": 0.9952,
+        "fpr": 0.008,
+        "confusion_matrix": {
+          "tn": 872,
+          "fp": 7,
+          "fn": 58,
+          "tp": 1042
+        }
+      },
+      "lightgbm": {
+        "accuracy": 0.9677,
+        "precision": 0.9933,
+        "recall": 0.9482,
+        "f1": 0.9702,
+        "roc_auc": 0.9927,
+        "pr_auc": 0.9947,
+        "fpr": 0.008,
+        "confusion_matrix": {
+          "tn": 872,
+          "fp": 7,
+          "fn": 57,
+          "tp": 1043
+        }
+      }
+    },
+    "protocol_a_benchmark_228d": {
+      "accuracy": 0.9885,
+      "precision": 0.9893,
+      "recall": 0.9881,
+      "f1": 0.9887,
+      "roc_auc": 0.9985,
+      "pr_auc": 0.999,
+      "fpr": 0.0111,
+      "confusion_matrix": {
+        "tn": 805,
+        "fp": 9,
+        "fn": 10,
+        "tp": 831
+      }
+    }
+  }
+}

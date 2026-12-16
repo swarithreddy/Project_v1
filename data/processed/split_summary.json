@@ -1,0 +1,46 @@
+{
+  "deduplication": {
+    "original_rows": 11836,
+    "kept_rows": 11033,
+    "removed_exact_duplicates": 803,
+    "removed_conflicting_label_groups": 0
+  },
+  "aligned_shape": [
+    11033,
+    90
+  ],
+  "benchmark_228d_shape": [
+    11033,
+    228
+  ],
+  "protocol_a_campaign": {
+    "unique_groups": 9378,
+    "train": {
+      "n": 7722,
+      "phish_rate": 0.5084
+    },
+    "val": {
+      "n": 1655,
+      "phish_rate": 0.5082
+    },
+    "test": {
+      "n": 1656,
+      "phish_rate": 0.5085
+    }
+  },
+  "protocol_b_domain": {
+    "unique_groups": 5834,
+    "train": {
+      "n": 6658,
+      "phish_rate": 0.5279
+    },
+    "val": {
+      "n": 1979,
+      "phish_rate": 0.5558
+    },
+    "test": {
+      "n": 2396,
+      "phish_rate": 0.4149
+    }
+  }
+}
