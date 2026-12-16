@@ -1,0 +1,20 @@
+﻿services:
+  phishmmf-api:
+    build: .
+    container_name: phishmmf-detector
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./ml/artifacts:/app/ml/artifacts:ro
+      - ./data/processed:/app/data/processed
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 2G
+    restart: unless-stopped

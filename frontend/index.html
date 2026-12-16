@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PhishMMF AI Phishing Detector</title>
+  <style>
+    :root[data-theme="dark"] {
+      --bg: #0f172a; --card: #1e293b; --border: #334155; --text: #f1f5f9;
+      --muted: #94a3b8; --accent: #38bdf8; --low: #22c55e; --review: #f59e0b; --high: #ef4444;
+    }
+    :root[data-theme="light"] {
+      --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #0f172a;
+      --muted: #64748b; --accent: #0284c7; --low: #16a34a; --review: #d97706; --high: #dc2626;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding: 24px; }
+    .container { max-width: 1120px; margin: 0 auto; display: grid; gap: 20px; }
+    header { display: flex; justify-content: space-between; align-items: center; }
+    .grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 20px; }
+    @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; }
+    h1 { margin: 0; font-size: 1.4rem; }
+    h2 { margin: 0 0 12px; font-size: 1.05rem; color: var(--accent); }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin: 10px 0 4px; }
+    input[type="text"], textarea {
+      width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.92rem;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .row { display: flex; gap: 10px; align-items: center; margin-top: 14px; flex-wrap: wrap; }
+    button {
+      padding: 10px 16px; border-radius: 8px; border: none; cursor: pointer;
+      font-weight: 600; background: var(--accent); color: #fff;
+    }
+    button.secondary { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .band-low { background: color-mix(in srgb, var(--low) 20%, transparent); color: var(--low); }
+    .band-review { background: color-mix(in srgb, var(--review) 20%, transparent); color: var(--review); }
+    .band-high { background: color-mix(in srgb, var(--high) 20%, transparent); color: var(--high); }
+    .band-insufficient_evidence { background: var(--border); color: var(--muted); }
+    .score { font-size: 2.2rem; font-weight: 800; margin: 6px 0; }
+    .mod-grid { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+    .mod-on { border: 1px solid var(--low); color: var(--low); }
+    .mod-off { border: 1px solid var(--border); color: var(--muted); opacity: 0.7; }
+    .shap-item { display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 8px; background: var(--bg); margin-bottom: 6px; font-size: 0.88rem; }
+    .pos { color: var(--high); font-weight: 700; }
+    .neg { color: var(--low); font-weight: 700; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+    th, td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); }
+    .muted { color: var(--muted); font-size: 0.82rem; }
+    .warn { background: color-mix(in srgb, var(--review) 15%, transparent); border: 1px solid var(--review); padding: 10px; border-radius: 8px; font-size: 0.84rem; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>PhishMMF AI Phishing Detector</h1>
+        <div class="muted" id="versionBanner">Loading model versions...</div>
+      </div>
+      <div class="row" style="margin-top:0;">
+        <button class="secondary" onclick="loadSample('phish')">Load Phishing Sample</button>
+        <button class="secondary" onclick="loadSample('legit')">Load Benign Sample</button>
+        <button class="secondary" id="themeBtn" onclick="toggleTheme()">Light Mode</button>
+      </div>
+    </header>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Submit Email or Suspicious URL</h2>
+        <label>Subject</label>
+        <input id="subject" type="text" placeholder="e.g., URGENT: Verify your account immediately" />
+        <label>Sender</label>
+        <input id="sender" type="text" placeholder="e.g., security@paypa1-support.xyz" />
+        <label>Email Body</label>
+        <textarea id="body" placeholder="Paste email body text here..."></textarea>
+        <label>Explicit URL (optional — auto-extracted from body if blank)</label>
+        <input id="url" type="text" placeholder="https://example.com/login" />
+        <div class="row">
+          <label style="margin:0; display:flex; gap:6px; align-items:center;">
+            <input id="enableNetwork" type="checkbox" /> Enable live SSRF-protected DNS/RDAP &amp; HTML fetch
+          </label>
+        </div>
+        <div class="row">
+          <button id="analyzeBtn" onclick="analyze()">Analyze Submission</button>
+          <button class="secondary" onclick="clearForm()">Clear</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Verdict &amp; Evidence Breakdown</h2>
+        <div id="verdictArea" class="muted">Submit an email or URL to inspect calibrated risk, modality coverage, and SHAP drivers.</div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Recent Analysis History</h2>
+      <table>
+        <thead>
+          <tr><th>ID</th><th>Summary</th><th>Classification</th><th>Risk Band</th><th>Calibrated Prob</th><th>Mask</th></tr>
+        </thead>
+        <tbody id="historyBody"><tr><td colspan="6" class="muted">No analyses yet.</td></tr></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script>
+    const API = "";
+
+    function toggleTheme() {
+      const root = document.documentElement;
+      const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      document.getElementById("themeBtn").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+    }
+
+    function loadSample(kind) {
+      if (kind === "phish") {
+        document.getElementById("subject").value = "URGENT: Your Account Has Been Suspended - Action Required";
+        document.getElementById("sender").value = "security-alert@paypa1-verify-2026.xyz";
+        document.getElementById("body").value = "Dear customer, click here immediately to verify your account and enter your OTP verification code to prevent termination: http://login-secure-paypal.example-test.xyz/auth?redirect=login&token=9182";
+        document.getElementById("url").value = "";
+      } else {
+        document.getElementById("subject").value = "Weekly Engineering Standup Notes";
+        document.getElementById("sender").value = "alex.chen@company.org";
+        document.getElementById("body").value = "Hi team, attached are the notes from today's sprint review. Next meeting is Thursday at 10 AM.";
+        document.getElementById("url").value = "";
+      }
+    }
+
+    function clearForm() {
+      ["subject", "sender", "body", "url"].forEach(id => document.getElementById(id).value = "");
+    }
+
+    async function loadHealth() {
+      try {
+        const r = await fetch(`${API}/health`);
+        const d = await r.json();
+        const v = d.versions || {};
+        document.getElementById("versionBanner").textContent =
+          `Model ${v.model_version} · Schema ${v.feature_schema_version} · Calibrator ${v.calibrator_version} · Extractor ${v.extractor_version}`;
+      } catch {
+        document.getElementById("versionBanner").textContent = "Backend unreachable — start uvicorn.";
+      }
+    }
+
+    async function loadHistory() {
+      try {
+        const r = await fetch(`${API}/api/v1/history?limit=10`);
+        const d = await r.json();
+        const tbody = document.getElementById("historyBody");
+        if (!d.items || d.items.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="muted">No analyses recorded yet.</td></tr>';
+          return;
+        }
+        tbody.innerHTML = d.items.map(it => `
+          <tr>
+            <td>#${it.id}</td>
+            <td>${it.input_summary}</td>
+            <td><strong>${it.classification}</strong></td>
+            <td><span class="badge band-${it.risk_band}">${it.risk_band}</span></td>
+            <td>${it.calibrated_probability !== null ? (it.calibrated_probability * 100).toFixed(1) + "%" : "N/A"}</td>
+            <td><code>${it.modality_mask_bits}</code></td>
+          </tr>
+        `).join("");
+      } catch {}
+    }
+
+    async function analyze() {
+      const btn = document.getElementById("analyzeBtn");
+      btn.disabled = true; btn.textContent = "Analyzing...";
+      try {
+        const payload = {
+          subject: document.getElementById("subject").value,
+          sender: document.getElementById("sender").value,
+          body: document.getElementById("body").value,
+          url: document.getElementById("url").value,
+          enable_network: document.getElementById("enableNetwork").checked
+        };
+        const r = await fetch(`${API}/api/v1/analyze`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const d = await r.json();
+        renderVerdict(d);
+        loadHistory();
+      } catch (err) {
+        document.getElementById("verdictArea").innerHTML = `<div class="warn">Request failed: ${err}</div>`;
+      } finally {
+        btn.disabled = false; btn.textContent = "Analyze Submission";
+      }
+    }
+
+    function renderVerdict(d) {
+      const probText = d.calibrated_probability !== null ? `${(d.calibrated_probability * 100).toFixed(1)}%` : "N/A";
+      const mask = d.coverage.modality_mask;
+      const mods = [
+        ["Text", mask.text_features],
+        ["URL OSINT", mask.url_intelligence_features],
+        ["Screenshot", mask.image_features],
+        ["HTML DOM", mask.website_features]
+      ].map(([name, on]) => `<span class="badge ${on ? 'mod-on' : 'mod-off'}">${name}: ${on ? 'Active' : 'Missing'}</span>`).join("");
+
+      const shaps = (d.explanations || []).map(e => `
+        <div class="shap-item">
+          <span>${e.explanation}</span>
+          <span class="${e.shap_value >= 0 ? 'pos' : 'neg'}">${e.shap_value >= 0 ? '+' : ''}${e.shap_value.toFixed(3)}</span>
+        </div>
+      `).join("") || '<div class="muted">No extracted evidence drivers available.</div>';
+
+      const errs = Object.entries(d.coverage.extraction_errors || {});
+      const notes = (d.confidence.notes || []).concat(errs.map(([k, v]) => `${k}: ${v}`));
+      const warnHtml = notes.length ? `<div class="warn"><strong>Coverage &amp; Uncertainty Notes:</strong><br/>${notes.join("<br/>")}</div>` : "";
+
+      document.getElementById("verdictArea").innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <span class="badge band-${d.risk_band}">Risk Band: ${d.risk_band.toUpperCase()}</span>
+            <div class="score">${probText}</div>
+            <div class="muted">Classification: <strong>${d.classification}</strong> · Threshold: ${(d.threshold * 100).toFixed(1)}% · Confidence: <strong>${d.confidence.confidence_tier}</strong></div>
+          </div>
+          <div class="muted" style="text-align:right;">
+            Features Present: <strong>${d.coverage.present_features}/${d.coverage.total_features}</strong><br/>
+            Mask: <code>${d.coverage.modality_mask_bits}</code>
+          </div>
+        </div>
+        <div class="mod-grid">${mods}</div>
+        ${warnHtml}
+        <h2 style="margin-top:16px;">Top Evidence-Backed SHAP Drivers</h2>
+        ${shaps}
+      `;
+    }
+
+    loadHealth();
+    loadHistory();
+  </script>
+</body>
+</html>

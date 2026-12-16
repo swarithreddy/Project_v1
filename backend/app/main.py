@@ -3,15 +3,19 @@
 from __future__ import annotations
 
 from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, Query
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from backend.db.history import HistoryStore
 from backend.services.predictor import PhishingPredictor
 from shared.version import get_version_metadata
+
+FRONTEND_INDEX = Path("frontend/index.html")
 
 app = FastAPI(
     title="PhishMMF AI Phishing Detector",
@@ -46,6 +50,11 @@ class AnalyzeRequest(BaseModel):
         default=True,
         description="Enable SSRF-protected live DNS/RDAP and HTML inspection.",
     )
+
+
+@app.get("/", include_in_schema=False)
+def serve_dashboard() -> FileResponse:
+    return FileResponse(FRONTEND_INDEX)
 
 
 @app.get("/health")
